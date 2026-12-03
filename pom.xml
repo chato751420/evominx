@@ -27,13 +27,7 @@
         <url/>
     </scm>
     <properties>
-        <java.version>21</java.version>
-        <spring.datasource.url>jdbc:postgresql://localhost:5434/evominx_db</spring.datasource.url>
-        <spring.datasource.username>postgres</spring.datasource.username>
-        <spring.datasource.password>acdat2627</spring.datasource.password>
-        <spring.jpa.hibernate.ddl-auto>update</spring.jpa.hibernate.ddl-auto>
-        <spring.jpa.show-sql>true</spring.jpa.show-sql>
-        <spring.jpa.properties.hibernate.format_sql>true</spring.jpa.properties.hibernate.format_sql>
+
     </properties>
     <dependencies>
         <!-- WebSockets + Spring Web + Jackson (JSON) -->
