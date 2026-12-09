@@ -1,7 +1,6 @@
-package websocket;
+package chato751420.tfg.evominx.websocket;
 
-import com.sun.source.doctree.TextTree;
-import fisica.Obstaculo;
+import chato751420.tfg.evominx.fisica.Obstaculo;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -11,7 +10,6 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Queue;
-import java.util.Random;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.CopyOnWriteArrayList;
 @Component
