@@ -6,7 +6,7 @@ Servidor para el backend del juego evominx en el que se gestiona la logica del j
 
 * **JDK 25** instalado y configurado en `JAVA_HOME`.
 * **PostgreSQL** instalado.
-* **IntelliJ IDEA 2026.2.3** para probar el proyecto.
+* **IntelliJ IDEA** para probar el proyecto.
 
 ## Preparar la base de datos
 
