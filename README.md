@@ -10,7 +10,7 @@ Servidor para el backend del juego evominx en el que se gestiona la logica del j
 
 ## Preparar la base de datos
 
-Cree el usuario y la base de datos en PostgreSQL ejecutando las siguientes sentencias desde pgAdmin
+Creamos el usuario y la base de datos en PostgreSQL ejecutando las siguientes sentencias desde pgAdmin
 **IMPORTANTE** cambiar la contraseña por defecto en la sentencia SQL de "1234" a una nueva definida por el usuario
 ```sql
 CREATE USER evominx_user WITH PASSWORD '1234';
@@ -20,7 +20,7 @@ En el archivo de config.properties se puede cambiar el puerto de instalacion de 
 
 ## Ejecutar el archivo "EvoMinxApplication"
 
-Primero en IntelliJ hay que esperar a que maven descargue las dependencias, para hacerlo manualmente dirijase al archivo pom.xml y pulse el icono de maven en la esquina superior derecha.
+Primero en IntelliJ hay que esperar a que maven descargue las dependencias, para hacerlo manualmente nos dirijimos al archivo pom.xml y pulsamos el icono de maven en la esquina superior derecha.
 
 Despues ejecutamos el archivo principal "EvoMinxApplication" y comprobamos que se ejecute correctamente.
 
