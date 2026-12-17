@@ -7,6 +7,7 @@ import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Queue;
@@ -21,12 +22,12 @@ public class ManejadorWebSocket extends TextWebSocketHandler {
     private final List<Obstaculo> obstaculos = new CopyOnWriteArrayList<>();
     private final List<Integer> cepasElegidas = new CopyOnWriteArrayList<>(Arrays.asList(0, 1, 2));
 
-    private int velocidadSimulacion = 1;
-    private boolean enPausa = true;
-    private String modoJuego = "SANDBOX";
-    private int moscaInspeccionada = -1;
+    private volatile int velocidadSimulacion = 1;
+    private volatile boolean enPausa = true;
+    private volatile String modoJuego = "SANDBOX";
+    private volatile int moscaInspeccionada = -1;
 
-    private boolean solicitarNuevaPartida = false;
+    private volatile boolean solicitarNuevaPartida = false;
     private Integer moscaAPremiar = null;
     private Integer moscaAMutar = null;
     private Integer moscaAClonar = null;
@@ -59,5 +60,57 @@ public class ManejadorWebSocket extends TextWebSocketHandler {
             solicitarNuevaPartida = true;
         }
 
+    }
+
+    public void recorrerSesionesActivas (String jsonEstado) {
+
+        for (WebSocketSession sesion : sesionesActivas){
+
+            if (!sesion.isOpen()){
+                sesionesActivas.remove(sesion);
+            } else {
+                try {
+                    TextMessage estado = new TextMessage(jsonEstado);
+                    sesion.sendMessage(estado);
+                } catch (IOException e) {
+                    sesionesActivas.remove(sesion);
+                    System.err.println("Error enviando a sesion " + sesion.getId() + ": " + e.getMessage());
+                }
+            }
+
+        }
+
+    }
+
+    public int getVelocidadSimulacion() {
+        return velocidadSimulacion;
+    }
+
+    public void setVelocidadSimulacion(int velocidadSimulacion) {
+        this.velocidadSimulacion = velocidadSimulacion;
+    }
+
+    public boolean isEnPausa() {
+        return enPausa;
+    }
+
+    public void setEnPausa(boolean enPausa) {
+        this.enPausa = enPausa;
+    }
+
+    public String getModoJuego() {
+        return modoJuego;
+    }
+
+    public void setModoJuego(String modoJuego) {
+        this.modoJuego = modoJuego;
+    }
+
+    public int getMoscaInspeccionada() {
+        return moscaInspeccionada;
+    }
+
+    public void setMoscaInspeccionada(int moscaInspeccionada) {
+        this.moscaInspeccionada = moscaInspeccionada;
     }
 }
